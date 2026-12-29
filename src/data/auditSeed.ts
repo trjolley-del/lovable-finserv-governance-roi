@@ -1,0 +1,148 @@
+import type { FinServRole } from '../lib/rbac';
+
+export interface SiemAuditEvent {
+  id: string;
+  timestamp: string;
+  actorEmail: string;
+  actorRole: FinServRole;
+  actionType: string;
+  resource: string;
+  outcome: 'ALLOWED' | 'DENIED' | 'FLAGGED';
+  sourceIp: string;
+  metadata: Record<string, unknown>;
+}
+
+export const INITIAL_AUDIT_EVENTS: SiemAuditEvent[] = [
+  {
+    id: 'evt-1012',
+    timestamp: '2026-12-29T16:48:11Z',
+    actorEmail: 'ci-bot@northstar-cap.com',
+    actorRole: 'enterprise_ciso',
+    actionType: 'SCHEMA_RLS_VERIFIED',
+    resource: 'supabase/migrations/20261229000000_finserv_rls_governance.sql',
+    outcome: 'ALLOWED',
+    sourceIp: '10.42.8.19',
+    metadata: { tablesChecked: 5, forceRls: true, permissiveUsingTrueFound: 0 },
+  },
+  {
+    id: 'evt-1011',
+    timestamp: '2026-12-29T16:42:05Z',
+    actorEmail: 't.analyst@northstar-cap.com',
+    actorRole: 'analyst',
+    actionType: 'EXPORT_DENIED_RESTRICTED_LIST',
+    resource: 'coverage_equities:ALTR',
+    outcome: 'DENIED',
+    sourceIp: '10.42.14.88',
+    metadata: { policy: 'coverage_select_tenant_and_wall', reason: 'is_restricted=true' },
+  },
+  {
+    id: 'evt-1010',
+    timestamp: '2026-12-29T16:31:44Z',
+    actorEmail: 'a.kurita.pm@northstar-cap.com',
+    actorRole: 'portfolio_manager',
+    actionType: 'APP_PUBLISHED_INTERNAL',
+    resource: 'buy-side-research-portal@sha-9f4a21c',
+    outcome: 'ALLOWED',
+    sourceIp: '10.42.11.4',
+    metadata: { publishScope: 'SSO_INTERNAL_ONLY', publicUrlDisabled: true, prNumber: 142 },
+  },
+  {
+    id: 'evt-1009',
+    timestamp: '2026-12-29T16:15:29Z',
+    actorEmail: 't.analyst@northstar-cap.com',
+    actorRole: 'analyst',
+    actionType: 'CONNECTOR_BLOCKED',
+    resource: 'https://hooks.unapproved-saas.io/v1/export',
+    outcome: 'DENIED',
+    sourceIp: '10.42.14.88',
+    metadata: { policy: 'org_egress_allowlist', connectorStatus: 'blocked' },
+  },
+  {
+    id: 'evt-1008',
+    timestamp: '2026-12-29T15:52:03Z',
+    actorEmail: 'scim-sync@okta.northstar-cap.com',
+    actorRole: 'enterprise_ciso',
+    actionType: 'SCIM_USER_DEPROVISIONED',
+    resource: 'user:j.former@northstar-cap.com',
+    outcome: 'ALLOWED',
+    sourceIp: '10.42.0.12',
+    metadata: { revokedWorkspaces: 4, sessionsInvalidated: true, latencyMs: 640 },
+  },
+  {
+    id: 'evt-1007',
+    timestamp: '2026-12-29T15:18:50Z',
+    actorEmail: 'm.chen.cco@northstar-cap.com',
+    actorRole: 'compliance_officer',
+    actionType: 'SIEM_EXPORT_VERIFIED',
+    resource: 'splunk-hec://sec-17a4-archive',
+    outcome: 'ALLOWED',
+    sourceIp: '10.42.6.31',
+    metadata: { retentionYears: 7, immutableTriggerActive: true },
+  },
+  {
+    id: 'evt-1006',
+    timestamp: '2026-12-29T14:40:12Z',
+    actorEmail: 'r.patel.ciso@northstar-cap.com',
+    actorRole: 'enterprise_ciso',
+    actionType: 'CONNECTOR_POLICY_UPDATED',
+    resource: 'connector:Bloomberg / FactSet Internal Proxy',
+    outcome: 'ALLOWED',
+    sourceIp: '10.42.2.7',
+    metadata: { previousStatus: 'blocked', newStatus: 'approval_required' },
+  },
+  {
+    id: 'evt-1005',
+    timestamp: '2026-12-29T14:05:19Z',
+    actorEmail: 'appsec-scanner@northstar-cap.com',
+    actorRole: 'enterprise_ciso',
+    actionType: 'STATIC_SECRET_SCAN_PASSED',
+    resource: 'repo:trjolley-del/lovable-finserv-governance-roi',
+    outcome: 'ALLOWED',
+    sourceIp: '10.42.8.19',
+    metadata: { viteSecretLeaks: 0, serviceRoleKeyExposures: 0, sqlInjectionPatterns: 0 },
+  },
+  {
+    id: 'evt-1004',
+    timestamp: '2026-12-29T13:27:41Z',
+    actorEmail: 't.analyst@northstar-cap.com',
+    actorRole: 'analyst',
+    actionType: 'MEMO_DRAFT_SAVED',
+    resource: 'coverage_equities:DDOG',
+    outcome: 'ALLOWED',
+    sourceIp: '10.42.14.88',
+    metadata: { publishedInternal: false, secFilingRef: '10-Q (Q3 2026)' },
+  },
+  {
+    id: 'evt-1003',
+    timestamp: '2026-12-29T12:19:08Z',
+    actorEmail: 'a.kurita.pm@northstar-cap.com',
+    actorRole: 'portfolio_manager',
+    actionType: 'RESTRICTED_LIST_READ',
+    resource: 'coverage_equities:ALTR',
+    outcome: 'FLAGGED',
+    sourceIp: '10.42.11.4',
+    metadata: { wallCrossClearanceId: 'WC-2026-0891', surveillanceNotified: true },
+  },
+  {
+    id: 'evt-1002',
+    timestamp: '2026-12-29T11:04:33Z',
+    actorEmail: 'r.patel.ciso@northstar-cap.com',
+    actorRole: 'enterprise_ciso',
+    actionType: 'ORG_PUBLISHING_LOCK_VERIFIED',
+    resource: 'org:Northstar Capital Management',
+    outcome: 'ALLOWED',
+    sourceIp: '10.42.2.7',
+    metadata: { publicPublishingAllowed: false, cidrAllowlistEnforced: true },
+  },
+  {
+    id: 'evt-1001',
+    timestamp: '2026-12-29T09:30:00Z',
+    actorEmail: 'finops-bot@northstar-cap.com',
+    actorRole: 'enterprise_ciso',
+    actionType: 'WORKSPACE_CREDIT_CAP_CHECK',
+    resource: 'workspace:tmt-research-coe',
+    outcome: 'ALLOWED',
+    sourceIp: '10.42.8.11',
+    metadata: { monthlyBudgetUtilizationPct: 41.2, alertThresholdPct: 80 },
+  },
+];
